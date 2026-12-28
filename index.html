@@ -1,0 +1,1356 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.Apple-tab-span {white-space:pre}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="dark"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Clan Card Tracker - Live Donation Board&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Inter Font --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>darkMode: 'class',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['Inter', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>slate: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>850: '#151f32',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>925: '#0b1120',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #0b1120;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f1f5f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom subtle scrollbar */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-track {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #334155;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>::-webkit-scrollbar-thumb:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #475569;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.no-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-ms-overflow-style: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scrollbar-width: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Card rarity glows */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.rarity-4-border {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 15px -3px rgba(245, 158, 11, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.rarity-3-border {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 12px -3px rgba(59, 130, 246, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Smooth modal animation */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes modalIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: scale(0.95) translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: scale(1) translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-animate {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Top Navigation Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="sticky top-0 z-30 bg-slate-900/85 backdrop-blur-md border-b border-slate-800/80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between h-16 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Brand --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-3 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="layers" class="w-5 h-5 text-white"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="truncate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate"&gt;Clan Card Tracker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-1.5 text-xs text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="syncStatus"&gt;Connecting...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Right Actions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="btnOpenLogin" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="user-circle-2" class="w-4 h-4 text-indigo-400"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="headerPlayerName" class="max-w-[110px] sm:max-w-[160px] truncate"&gt;Sign In&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- View Tabs --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 -mb-px overflow-x-auto no-scrollbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button data-tab="board" class="tab-btn active flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="layout-grid" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Clan Board</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button data-tab="my-extras" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="package-check" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>My Extras</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="myExtrasCountBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-500/20 text-indigo-300"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Quick Stats Strip --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs font-medium text-slate-400 mb-1"&gt;Total Cards&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="statTotalCards" class="text-xl sm:text-2xl font-bold text-white"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs font-medium text-emerald-400 mb-1"&gt;Safe to Request&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="statAvailableCards" class="text-xl sm:text-2xl font-bold text-emerald-400"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs font-medium text-amber-400 mb-1"&gt;4★ Available&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="statFourStarAvail" class="text-xl sm:text-2xl font-bold text-amber-400"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-xs font-medium text-indigo-400 mb-1"&gt;Total Extra Copies&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="statTotalCopies" class="text-xl sm:text-2xl font-bold text-indigo-300"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- VIEW 1: CLAN BOARD --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="viewBoard"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Search &amp; Filters Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 mb-6 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Search --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input id="searchInput" type="text" placeholder="Search card name or set..." class="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Set Dropdown Filter --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="relative sm:w-56 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="setFilterSelect" class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="ALL"&gt;All Card Sets&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Availability Toggle --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="btnToggleAvailOnly" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-slate-300 text-sm font-medium hover:bg-slate-800 transition shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="check-circle-2" class="w-4 h-4 text-slate-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;Available Only&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Rarity Chips --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="sticky left-0 z-10 text-xs font-medium text-slate-400 pr-2 py-1.5 bg-slate-900/95 backdrop-blur-sm shrink-0"&gt;Rarity:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-rarity="ALL" class="rarity-chip active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition shrink-0"&gt;All&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-rarity="4" class="rarity-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-amber-400 hover:bg-slate-700 border border-amber-500/30 transition shrink-0"&gt;4★ Legendary&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-rarity="3" class="rarity-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-blue-400 hover:bg-slate-700 border border-blue-500/30 transition shrink-0"&gt;3★ Rare&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-rarity="2" class="rarity-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-400 hover:bg-slate-700 border border-emerald-500/30 transition shrink-0"&gt;2★ Uncommon&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button data-rarity="1" class="rarity-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600/40 transition shrink-0"&gt;1★ Common&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Sets &amp; Cards Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="setsContainer" class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Loading State --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col items-center justify-center py-20 text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="loader-2" class="w-8 h-8 animate-spin text-indigo-500 mb-3"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm"&gt;Loading live clan tracker...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- VIEW 2: MY EXTRAS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="viewMyExtras" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row sm:items-end gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label for="myPlayerNameInput" class="block text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2"&gt;Your In-Game Player Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input id="myPlayerNameInput" type="text" list="knownPlayersList" placeholder="Type or select your name (e.g. Alex)" class="w-full pl-10 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;datalist id="knownPlayersList"&gt;&lt;/datalist&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-wrap gap-2" id="quickPlayerChips"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Populated with known clan mate names --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-slate-400 mt-3 flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 shrink-0"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Just donated a card? Use the &lt;strong class="text-slate-200"&gt;-1&lt;/strong&gt; or &lt;strong class="text-slate-200"&gt;All Gone&lt;/strong&gt; buttons below so clan mates don't waste a 48-hour request!</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="myExtrasContainer" class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Populated dynamically --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MODAL 1: CARD DETAIL &amp; GIVER TRACKING --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="cardModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/80 backdrop-blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-animate w-full sm:max-w-lg bg-slate-900 border border-slate-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Modal Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="cardModalHeader" class="p-5 border-b border-slate-800 flex items-start justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-2 mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="modalCardRarityBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="modalCardSetName" class="text-xs font-medium text-slate-400 truncate"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 id="modalCardName" class="text-xl font-bold text-white leading-tight"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="modalCardSummary" class="text-sm font-medium mt-1"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-1 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="btnCloseCardModal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="x" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Scrollable Body --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-5 overflow-y-auto space-y-6 flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Add / Update Extra Copy Form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between gap-2 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="plus-circle" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Offer Extra Copies</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-[11px] text-slate-400"&gt;Tied to your signed-in name&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;form id="offerForm" class="flex flex-col sm:flex-row gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input id="offerPlayerName" type="text" readonly placeholder="Sign in to offer cards" class="flex-1 px-3.5 py-2.5 bg-slate-900/60 border border-slate-800 rounded-xl text-sm text-slate-300 placeholder-slate-500 cursor-not-allowed focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="button" id="offerQtyMinus" class="p-2 text-slate-400 hover:text-white active:scale-90"&gt;&lt;i data-lucide="minus" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input id="offerQty" type="number" min="1" max="99" value="1" required class="w-10 text-center bg-transparent text-sm font-bold text-white focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button type="button" id="offerQtyPlus" class="p-2 text-slate-400 hover:text-white active:scale-90"&gt;&lt;i data-lucide="plus" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="submit" class="flex-1 sm:flex-none px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-semibold rounded-xl transition whitespace-nowrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>Save Offer</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- List of Clan Mates with Extras --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xs font-bold uppercase tracking-wider text-slate-400"&gt;Clan Mates With Extras&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="modalGiversCount" class="text-xs font-medium text-slate-500"&gt;0 mates&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="modalGiversList" class="space-y-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Dynamically populated --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MODAL 2: CLAN PLAYER SIGN-IN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-animate w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="p-5 border-b border-slate-800 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="shield-check" class="w-4 h-4 text-indigo-400"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-base font-bold text-white"&gt;Clan Player Sign In&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-slate-400"&gt;Used as your default name&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btnCloseLoginModal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i data-lucide="x" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;form id="loginForm" class="p-5 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label for="loginPlayerNameInput" class="block text-xs font-semibold text-slate-300 mb-1.5"&gt;Your In-Game Clan Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input id="loginPlayerNameInput" type="text" list="knownPlayersList" required placeholder="e.g. Alex" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="loginErrorMsg" class="hidden text-[11px] text-rose-400 font-medium mt-1.5"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-[11px] text-slate-400 mt-1.5"&gt;Case-insensitive. Must match a player on the clan roster.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-bold rounded-xl transition shadow-lg shadow-indigo-600/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Continue to Board</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Custom Confirm Dialog (No native alert/confirm) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="modal-animate w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 id="confirmTitle" class="text-base font-bold text-white mb-2"&gt;Confirm Action&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="confirmMessage" class="text-sm text-slate-300 mb-5"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-2 justify-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btnConfirmCancel" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btnConfirmOk" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Toast Notification Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Firebase SDK &amp; App Logic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { getFirestore, doc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. APP STATE &amp; CONSTANTS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appId = typeof __app_id !== 'undefined' ? __app_id : 'clan-card-tracker-default';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let auth = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let db = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const getSetsCol = () =&gt; collection(db, 'artifacts', appId, 'public', 'data', 'card_sets');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const getCardsCol = () =&gt; collection(db, 'artifacts', appId, 'public', 'data', 'cards');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const state = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser: null,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isCloudReady: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sets: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cards: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>activeTab: 'board',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>searchQuery: '',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedSetId: 'ALL',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedRarity: 'ALL',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>availableOnly: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>collapsedSets: new Set(),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>openCardId: null,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>myPlayerName: ''</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const RARITY_STYLES = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>4: { label: '4★', bg: 'bg-amber-500/15', text: 'text-amber-400', border: 'border-amber-500/40', glow: 'rarity-4-border' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>3: { label: '3★', bg: 'bg-blue-500/15', text: 'text-blue-400', border: 'border-blue-500/40', glow: 'rarity-3-border' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>2: { label: '2★', bg: 'bg-emerald-500/15', text: 'text-emerald-400', border: 'border-emerald-500/40', glow: '' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>1: { label: '1★', bg: 'bg-slate-700/40', text: 'text-slate-300', border: 'border-slate-600/50', glow: '' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Approved clan roster (Team Singapore - 40 members)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ALLOWED_CLAN_MEMBERS = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'JACKIEFORFUN',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Norm',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'爸爸Poh',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Ratu90',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Morotskaka',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'LouSassel',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'YogaYoda',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Cpfc',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'ClearSwirly27S4',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'STARian',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'LordRemar',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'DJC560',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'EvilByNature',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'KT9',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'nvigis',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'AAM2030',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Chawk1970',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'dianai',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'FoxySnoopy2HS5',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'somebody',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'FruitGumdrop2DZ9',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Lalajin',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'2100wish',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'MollyLuna',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'PlushTickle2LE4',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'一切有我在',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'GlamPuddin2BH5',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'MildPookie27Q4',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Whozurdady',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'RichBunny2I03',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'PlumChick2J66',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'GlowyKissy2944',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'stacysp3ach',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'LordRaydenz',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Amywest',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Luetchkin76',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'BeastmasterZ9',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Ohneit',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'MADADDY',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'Rdz'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 2. ALBUM SEED DATA (All 9 Raid Rush Albums, 1★–4★ cards only)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getSeedData() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const now = Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sets: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-1-dinosaur-age', <span class="Apple-converted-space">  </span>name: '1. Dinosaur Age', <span class="Apple-converted-space">  </span>createdAt: now - 9000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-2-ice-age',<span class="Apple-converted-space">        </span>name: '2. Ice Age',<span class="Apple-converted-space">        </span>createdAt: now - 8000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-3-ancient-age',<span class="Apple-converted-space">    </span>name: '3. Ancient Age',<span class="Apple-converted-space">    </span>createdAt: now - 7000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-4-middle-age', <span class="Apple-converted-space">    </span>name: '4. Middle Age', <span class="Apple-converted-space">    </span>createdAt: now - 6000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-5-discovery-age',<span class="Apple-converted-space">  </span>name: '5. Discovery Age',<span class="Apple-converted-space">  </span>createdAt: now - 5000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-6-industrial-age', name: '6. Industrial Age', createdAt: now - 4000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-7-space-age',<span class="Apple-converted-space">      </span>name: '7. Space Age',<span class="Apple-converted-space">      </span>createdAt: now - 3000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-8-digital-age',<span class="Apple-converted-space">    </span>name: '8. Digital Age',<span class="Apple-converted-space">    </span>createdAt: now - 2000 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'set-9-future-age', <span class="Apple-converted-space">    </span>name: '9. Future Age', <span class="Apple-converted-space">    </span>createdAt: now - 1000 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 1. DINOSAUR AGE (1★–4★)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-1', setId: 'set-1-dinosaur-age', name: 'Amber Jewel', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-2', setId: 'set-1-dinosaur-age', name: 'Hatching Day', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-3', setId: 'set-1-dinosaur-age', name: 'Fire Mountain', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-4', setId: 'set-1-dinosaur-age', name: 'Cave Strategy', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-5', setId: 'set-1-dinosaur-age', name: 'Meteor Shower', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-6', setId: 'set-1-dinosaur-age', name: 'Horned Titan', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-7', setId: 'set-1-dinosaur-age', name: 'Mosasau', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-8', setId: 'set-1-dinosaur-age', name: 'Footprint', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dino-9', setId: 'set-1-dinosaur-age', name: 'Tyrant King', rarity: 2, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 2. ICE AGE (1★–4★)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-1', setId: 'set-2-ice-age', name: 'Pinecone', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-2', setId: 'set-2-ice-age', name: 'Blue Ice Cliffs', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-3', setId: 'set-2-ice-age', name: 'Flint Spark', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-4', setId: 'set-2-ice-age', name: 'Antler Crown', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-5', setId: 'set-2-ice-age', name: 'Deep Freeze', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-6', setId: 'set-2-ice-age', name: 'Sabertooth', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-7', setId: 'set-2-ice-age', name: 'Snow Sled Dash', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-8', setId: 'set-2-ice-age', name: 'Mammoth Rider', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ice-9', setId: 'set-2-ice-age', name: 'Bonehold', rarity: 3, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 3. ANCIENT AGE (1★–4★)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-1', setId: 'set-3-ancient-age', name: 'Spartan Crest', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-2', setId: 'set-3-ancient-age', name: 'Discus Throw', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-3', setId: 'set-3-ancient-age', name: 'Chariot Race', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-4', setId: 'set-3-ancient-age', name: 'Trojan Horse', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-5', setId: 'set-3-ancient-age', name: 'Pyramid Build', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-6', setId: 'set-3-ancient-age', name: 'Showdown', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-7', setId: 'set-3-ancient-age', name: 'Sacred Scarab', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-8', setId: 'set-3-ancient-age', name: "Pharaoh's Tomb", rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-anc-9', setId: 'set-3-ancient-age', name: 'Colosseum', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 4. MIDDLE AGE (1★–4★)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-1', setId: 'set-4-middle-age', name: 'Pages', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-2', setId: 'set-4-middle-age', name: 'Battering Ram', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-3', setId: 'set-4-middle-age', name: 'Juggling', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-4', setId: 'set-4-middle-age', name: 'Royal Feast', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-5', setId: 'set-4-middle-age', name: 'Longship', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-6', setId: 'set-4-middle-age', name: 'Mist Castle', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-7', setId: 'set-4-middle-age', name: "Dragon's Hoard", rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-8', setId: 'set-4-middle-age', name: 'Knighting', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-mid-9', setId: 'set-4-middle-age', name: 'Grand Joust', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 5. DISCOVERY AGE (1★–4★; excludes 5★ Land Ho!)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-1', setId: 'set-5-discovery-age', name: 'New World Crops', rarity: 1, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-2', setId: 'set-5-discovery-age', name: 'World Voyage', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-3', setId: 'set-5-discovery-age', name: 'Spice Market', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-4', setId: 'set-5-discovery-age', name: 'Printing Press', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-5', setId: 'set-5-discovery-age', name: 'Telescope', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-6', setId: 'set-5-discovery-age', name: 'Galleon', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-7', setId: 'set-5-discovery-age', name: 'Masquerade', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dis-8', setId: 'set-5-discovery-age', name: 'Da Vinci Wings', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 6. INDUSTRIAL AGE (1★–4★; excludes 5★ Clockwork)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-1', setId: 'set-6-industrial-age', name: 'Penny Race', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-2', setId: 'set-6-industrial-age', name: 'Assembly Line', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-3', setId: 'set-6-industrial-age', name: 'Lightning Lab', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-4', setId: 'set-6-industrial-age', name: 'Iron Horse', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-5', setId: 'set-6-industrial-age', name: 'Sepia Portrait', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-6', setId: 'set-6-industrial-age', name: 'Zeppelin', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-7', setId: 'set-6-industrial-age', name: 'Steam Hammer', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-ind-8', setId: 'set-6-industrial-age', name: 'Minecart Rush', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 7. SPACE AGE (1★–4★; excludes 5★ Flying Saucer &amp; Moon Buggy)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-1', setId: 'set-7-space-age', name: 'Sputnik', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-2', setId: 'set-7-space-age', name: 'One Small Step', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-3', setId: 'set-7-space-age', name: 'Mission Control', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-4', setId: 'set-7-space-age', name: 'Splashdown', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-5', setId: 'set-7-space-age', name: 'Space Pups', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-6', setId: 'set-7-space-age', name: 'Countdown', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-spc-7', setId: 'set-7-space-age', name: 'Zero Gravity', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 8. DIGITAL AGE (1★–4★; excludes 5★ Selfie Time &amp; High Score)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-1', setId: 'set-8-digital-age', name: 'Video Rental', rarity: 2, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-2', setId: 'set-8-digital-age', name: 'Mixtape', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-3', setId: 'set-8-digital-age', name: 'Dial-up Days', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-4', setId: 'set-8-digital-age', name: 'Tower Print', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-5', setId: 'set-8-digital-age', name: 'Buzzing Drones', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-6', setId: 'set-8-digital-age', name: 'Motion Capture', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-dig-7', setId: 'set-8-digital-age', name: 'Scooter Rush', rarity: 4, givers: {} },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 9. FUTURE AGE (1★–4★; excludes 5★ Weather Machine &amp; Time Machine)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-1', setId: 'set-9-future-age', name: 'Printed Dinner', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-2', setId: 'set-9-future-age', name: 'Robotics', rarity: 3, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-3', setId: 'set-9-future-age', name: 'Cloud City', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-4', setId: 'set-9-future-age', name: 'Elevator', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-5', setId: 'set-9-future-age', name: 'Shield Dome', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-6', setId: 'set-9-future-age', name: 'Mech Arena', rarity: 4, givers: {} },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'card-fut-7', setId: 'set-9-future-age', name: 'Maglev Express', rarity: 4, givers: {} }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 3. INITIALIZE FIREBASE &amp; REAL-TIME SYNC</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function initApp() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setupEventListeners();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const syncDot = document.getElementById('syncDot');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const syncStatus = document.getElementById('syncStatus');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const firebaseConfig = {</p>
+<p class="p1">  <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>apiKey: "AIzaSyCsxvuOvX4m7v0ohOgrOc_BL7qpk0-gFAw",</p>
+<p class="p1"> <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>authDomain: "raid-rush-card-tracker.firebaseapp.com",</p>
+<p class="p1"> <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>projectId: "raid-rush-card-tracker",</p>
+<p class="p1">  <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>storageBucket: "raid-rush-card-tracker.firebasestorage.app",</p>
+<p class="p1">  <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>messagingSenderId: "170283919724",</p>
+<p class="p1">  <span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>appId: "1:170283919724:web:11d29424fe1f07acf5eb49"</p>
+<p class="p1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const app = initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>auth = getAuth(app);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>db = getFirestore(app);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// RULE 3: Authenticate before any Firestore operations</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (typeof __initial_auth_token !== 'undefined' &amp;&amp; __initial_auth_token) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const cred = await signInWithCustomToken(auth, __initial_auth_token);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.currentUser = cred.user;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const cred = await signInAnonymously(auth);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.currentUser = cred.user;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Seed database if completely empty</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const existingSets = await getDocs(getSetsCol());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (existingSets.empty) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const seed = getSeedData();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for (const s of seed.sets) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await setDoc(doc(getSetsCol(), s.id), s);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for (const c of seed.cards) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await setDoc(doc(getCardsCol(), c.id), c);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.isCloudReady = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>syncStatus.textContent = 'Live Clan Sync';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Subscribe to Sets (Simple query, sorted in JS - Rule 2)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onSnapshot(getSetsCol(), (snapshot) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const sets = [];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>snapshot.forEach(d =&gt; sets.push({ id: d.id, ...d.data() }));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>sets.sort((a, b) =&gt; (a.createdAt || 0) - (b.createdAt || 0));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.sets = sets;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, (err) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error('Sets listener error:', err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Sync error loading sets', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Subscribe to Cards</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onSnapshot(getCardsCol(), (snapshot) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const cards = [];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>snapshot.forEach(d =&gt; cards.push({ id: d.id, ...d.data() }));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>cards.sort((a, b) =&gt; (b.rarity - a.rarity) || a.name.localeCompare(b.name));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.cards = cards;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, (err) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error('Cards listener error:', err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Sync error loading cards', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.warn('Fallback to in-memory seed data:', err.message);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const seed = getSeedData();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.sets = seed.sets;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.cards = seed.cards;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.isCloudReady = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>syncDot.className = 'w-2 h-2 rounded-full bg-slate-400';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>syncStatus.textContent = 'Local Preview';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 4. DATA MUTATION HELPERS (Cloud + Local Fallback)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function normalizePlayerKey(name) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return name.trim().toLowerCase().replace(/[^a-z0-9]/g, '_') || 'player';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function updateGiver(cardId, playerName, newQty) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = state.cards.find(c =&gt; c.id === cardId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!card) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const trimmedName = playerName.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!trimmedName) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const key = normalizePlayerKey(trimmedName);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const givers = { ...(card.givers || {}) };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (newQty &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>delete givers[key];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>givers[key] = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>name: trimmedName,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>qty: Math.min(99, parseInt(newQty, 10)),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updatedAt: Date.now()</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.isCloudReady &amp;&amp; state.currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await updateDoc(doc(getCardsCol(), cardId), { givers });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Failed to save update', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.givers = givers;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function saveCard(cardData, existingId = '') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.isCloudReady &amp;&amp; state.currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (existingId) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await updateDoc(doc(getCardsCol(), existingId), cardData);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>showToast('Card updated!');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const newId = 'card-' + Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await setDoc(doc(getCardsCol(), newId), { ...cardData, givers: {} });</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>showToast('New card added!');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Failed to save card', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (existingId) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const idx = state.cards.findIndex(c =&gt; c.id === existingId);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (idx !== -1) state.cards[idx] = { ...state.cards[idx], ...cardData };</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Card updated!');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.cards.push({ id: 'card-' + Date.now(), ...cardData, givers: {} });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('New card added!');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function removeCard(cardId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.isCloudReady &amp;&amp; state.currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await deleteDoc(doc(getCardsCol(), cardId));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Card deleted');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Failed to delete card', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.cards = state.cards.filter(c =&gt; c.id !== cardId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast('Card deleted');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function saveSet(name) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const setData = { name: name.trim(), createdAt: Date.now() };</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newId = 'set-' + Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.isCloudReady &amp;&amp; state.currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await setDoc(doc(getSetsCol(), newId), setData);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('New card set created!');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error(err);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Failed to create set', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.sets.push({ id: newId, ...setData });</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast('New card set created!');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderAll();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 5. UTILITY FUNCTIONS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getCardStats(card) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const giversList = Object.values(card.givers || {}).filter(g =&gt; g.qty &gt; 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalCopies = giversList.reduce((sum, g) =&gt; sum + g.qty, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return { giversList, totalCopies, mateCount: giversList.length };</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatRelativeTime(ts) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!ts) return 'Just now';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diffSec = Math.floor((Date.now() - ts) / 1000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diffSec &lt; 60) return 'Just now';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diffMin = Math.floor(diffSec / 60);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diffMin &lt; 60) return `${diffMin}m ago`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diffHr = Math.floor(diffMin / 60);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diffHr &lt; 24) return `${diffHr}h ago`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diffDay = Math.floor(diffHr / 24);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `${diffDay}d ago`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getKnownPlayers() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const namesMap = new Map();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.cards.forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Object.values(c.givers || {}).forEach(g =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (g.name) namesMap.set(normalizePlayerKey(g.name), g.name);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return Array.from(namesMap.values()).sort((a, b) =&gt; a.localeCompare(b));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showToast(msg, type = 'success') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('toastContainer');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const el = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>el.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-xl border transition-all duration-300 ${</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type === 'error'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>? 'bg-rose-950/95 border-rose-700 text-rose-200'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>: 'bg-slate-800/95 border-slate-600 text-white'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>el.innerHTML = `&lt;i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 ${type === 'error' ? 'text-rose-400' : 'text-emerald-400'}"&gt;&lt;/i&gt;&lt;span&gt;${escapeHtml(msg)}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.appendChild(el);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons({ nodes: [el] });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>el.style.opacity = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>el.style.transform = 'translateY(8px)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; el.remove(), 300);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 2600);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return String(str).replace(/[&amp;&lt;&gt;"']/g, m =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#39;'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}[m]));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Custom Confirm Modal Promise</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function confirmDialog(title, message, okText = 'Delete') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new Promise((resolve) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const modal = document.getElementById('confirmModal');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('confirmTitle').textContent = title;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('confirmMessage').textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const okBtn = document.getElementById('btnConfirmOk');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>okBtn.textContent = okText;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>modal.classList.add('flex');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const cleanup = (result) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>okBtn.onclick = null;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('btnConfirmCancel').onclick = null;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resolve(result);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>okBtn.onclick = () =&gt; cleanup(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('btnConfirmCancel').onclick = () =&gt; cleanup(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 6. RENDERING FUNCTIONS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderAll() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderStats();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderSetDropdowns();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderKnownPlayers();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateHeaderPlayer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderMyExtras();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.openCardId) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderCardModalContent(state.openCardId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateHeaderPlayer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const label = document.getElementById('headerPlayerName');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!label) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const trimmed = state.myPlayerName.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>label.textContent = trimmed ? trimmed : 'Sign In';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderStats() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalCards = state.cards.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let availableCards = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let fourStarAvail = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let totalCopies = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.cards.forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const { totalCopies: qty } = getCardStats(c);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalCopies += qty;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (qty &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>availableCards++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (Number(c.rarity) === 4) fourStarAvail++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('statTotalCards').textContent = totalCards;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('statAvailableCards').textContent = availableCards;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('statFourStarAvail').textContent = fourStarAvail;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('statTotalCopies').textContent = totalCopies;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderSetDropdowns() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filterSel = document.getElementById('setFilterSelect');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentFilter = state.selectedSetId;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filterSel.innerHTML = `&lt;option value="ALL"&gt;All Card Sets (${state.sets.length})&lt;/option&gt;` +</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.sets.map(s =&gt; `&lt;option value="${escapeHtml(s.id)}"&gt;${escapeHtml(s.name)}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filterSel.value = state.sets.some(s =&gt; s.id === currentFilter) ? currentFilter : 'ALL';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderKnownPlayers() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const players = getKnownPlayers();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const datalist = document.getElementById('knownPlayersList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datalist.innerHTML = players.map(p =&gt; `&lt;option value="${escapeHtml(p)}"&gt;&lt;/option&gt;`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const chips = document.getElementById('quickPlayerChips');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (players.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>chips.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>chips.innerHTML = `&lt;span class="text-xs text-slate-500 self-center mr-1"&gt;Quick select:&lt;/span&gt;` +</p>
+<p class="p1"><span class="Apple-converted-space">                </span>players.map(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isActive = normalizePlayerKey(p) === normalizePlayerKey(state.myPlayerName) &amp;&amp; state.myPlayerName.trim() !== '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return `&lt;button type="button" data-player-chip="${escapeHtml(p)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isActive</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>? 'bg-indigo-600 border-indigo-500 text-white'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>: 'bg-slate-950 border-slate-700 text-slate-300 hover:bg-slate-800'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}"&gt;${escapeHtml(p)}&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>chips.querySelectorAll('[data-player-chip]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.myPlayerName = btn.dataset.playerChip;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('myPlayerNameInput').value = state.myPlayerName;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderKnownPlayers();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderMyExtras();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderBoard() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('setsContainer');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const q = state.searchQuery.trim().toLowerCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Filter cards</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filteredCards = state.cards.filter(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const setObj = state.sets.find(s =&gt; s.id === card.setId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const setName = setObj ? setObj.name.toLowerCase() : '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (state.selectedSetId !== 'ALL' &amp;&amp; card.setId !== state.selectedSetId) return false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (state.selectedRarity !== 'ALL' &amp;&amp; Number(card.rarity) !== Number(state.selectedRarity)) return false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (q &amp;&amp; !card.name.toLowerCase().includes(q) &amp;&amp; !setName.includes(q)) return false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (state.availableOnly &amp;&amp; getCardStats(card).totalCopies === 0) return false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (state.sets.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-16 bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-slate-400 text-sm"&gt;No card sets loaded for this season yet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (filteredCards.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-16 bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="search-x" class="w-8 h-8 text-slate-500 mx-auto mb-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-slate-300 font-medium"&gt;No cards match your current filters&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-slate-500 mt-1"&gt;Try clearing your search or toggling off "Available Only".&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Group by set</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const htmlParts = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.sets.forEach(set =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const cardsInSet = filteredCards.filter(c =&gt; c.setId === set.id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (cardsInSet.length === 0) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isCollapsed = state.collapsedSets.has(set.id);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const availInSet = cardsInSet.filter(c =&gt; getCardStats(c).totalCopies &gt; 0).length;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const cardsGridHtml = cardsInSet.map(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const rStyle = RARITY_STYLES[card.rarity] || RARITY_STYLES[1];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const { totalCopies, mateCount } = getCardStats(card);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isAvail = totalCopies &gt; 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" data-open-card="${escapeHtml(card.id)}" class="group text-left w-full flex flex-col justify-between p-3 sm:p-4 rounded-2xl border transition-all duration-150 active:scale-[0.98] ${</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isAvail</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>? `bg-slate-900 hover:bg-slate-850 ${rStyle.border} ${rStyle.glow}`</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>: 'bg-slate-900/40 hover:bg-slate-900/80 border-slate-800/80 opacity-65 hover:opacity-100'</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-full flex items-start justify-between gap-1.5 mb-2 sm:mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="px-1.5 sm:px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold border ${rStyle.bg} ${rStyle.text} ${rStyle.border}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${rStyle.label}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${isAvail</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>? `&lt;span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;span class="w-1.5 h-1.5 rounded-full bg-emerald-400"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;span class="hidden sm:inline"&gt;Available&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>&lt;span class="sm:hidden"&gt;${totalCopies}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>: `&lt;span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-slate-800 text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                           </span>None</p>
+<p class="p1"><span class="Apple-converted-space">                                       </span>&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-bold text-xs sm:text-base leading-snug mb-2 sm:mb-3 line-clamp-2 ${isAvail ? 'text-white group-hover:text-indigo-200' : 'text-slate-400'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${escapeHtml(card.name)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/h3&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="w-full pt-2 sm:pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] sm:text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${isAvail</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>? `&lt;span class="text-slate-300 font-medium truncate"&gt;&lt;strong class="text-emerald-400"&gt;${totalCopies}&lt;/strong&gt; &lt;span class="hidden sm:inline"&gt;extra from &lt;/span&gt;&lt;span class="sm:hidden"&gt;• &lt;/span&gt;&lt;strong class="text-white"&gt;${mateCount}&lt;/strong&gt; ${mateCount === 1 ? 'mate' : 'mates'}&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>: `&lt;span class="text-slate-500 truncate"&gt;0 available&lt;/span&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="chevron-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600 group-hover:text-indigo-400 group-hover:translate-x-0.5 transition shrink-0"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>htmlParts.push(`</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" data-toggle-set="${escapeHtml(set.id)}" class="w-full flex items-center justify-between px-1 py-1 text-left group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="${isCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-5 h-5 text-slate-500 group-hover:text-white transition"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 class="text-base sm:text-lg font-bold text-white tracking-tight"&gt;${escapeHtml(set.name)}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300"&gt;${availInSet}/${cardsInSet.length} ready&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="${isCollapsed ? 'hidden' : 'grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${cardsGridHtml}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = htmlParts.join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Bind click events</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.querySelectorAll('[data-toggle-set]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const id = btn.dataset.toggleSet;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (state.collapsedSets.has(id)) state.collapsedSets.delete(id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>else state.collapsedSets.add(id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.querySelectorAll('[data-open-card]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; openCardModal(btn.dataset.openCard));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderMyExtras() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('myExtrasContainer');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const badge = document.getElementById('myExtrasCountBadge');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const playerKey = normalizePlayerKey(state.myPlayerName);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!state.myPlayerName.trim()) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-14 bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="user-check" class="w-8 h-8 text-indigo-400 mx-auto mb-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-slate-200 font-semibold"&gt;Enter or tap your name above&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-slate-400 mt-1"&gt;You'll see all extra cards you are currently offering to the clan.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const myCards = state.cards.filter(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const entry = (c.givers || {})[playerKey];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return entry &amp;&amp; entry.qty &gt; 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (myCards.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.textContent = myCards.length;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>badge.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (myCards.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-14 bg-slate-900/50 border border-dashed border-slate-800 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="package-open" class="w-8 h-8 text-slate-500 mx-auto mb-2"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-slate-300 font-semibold"&gt;No active extras listed for ${escapeHtml(state.myPlayerName)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-slate-500 mt-1"&gt;Go to the Clan Board and tap any card to offer your extras!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = myCards.map(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const setObj = state.sets.find(s =&gt; s.id === card.setId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rStyle = RARITY_STYLES[card.rarity] || RARITY_STYLES[1];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const entry = card.givers[playerKey];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-slate-900 border ${rStyle.border} rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-3 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${rStyle.bg} ${rStyle.text} ${rStyle.border} shrink-0"&gt;${rStyle.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="font-bold text-white truncate"&gt;${escapeHtml(card.name)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-xs text-slate-400 truncate"&gt;${escapeHtml(setObj ? setObj.name : 'Unknown Set')} • Updated ${formatRelativeTime(entry.updatedAt)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-end gap-2 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-my-dec="${escapeHtml(card.id)}" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 text-white border border-slate-700 transition" title="Minus 1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="minus" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="w-10 text-center text-base font-extrabold text-emerald-400"&gt;${entry.qty}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-my-inc="${escapeHtml(card.id)}" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 text-white border border-slate-700 transition" title="Plus 1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="plus" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-my-rem="${escapeHtml(card.id)}" class="ml-1 px-3 h-10 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-400 border border-rose-500/30 text-xs font-bold transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>All Gone</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.querySelectorAll('[data-my-dec]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const card = state.cards.find(c =&gt; c.id === btn.dataset.myDec);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const entry = card?.givers?.[playerKey];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (entry) updateGiver(card.id, entry.name, entry.qty - 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.querySelectorAll('[data-my-inc]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const card = state.cards.find(c =&gt; c.id === btn.dataset.myInc);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const entry = card?.givers?.[playerKey];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (entry) updateGiver(card.id, entry.name, entry.qty + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.querySelectorAll('[data-my-rem]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const card = state.cards.find(c =&gt; c.id === btn.dataset.myRem);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const entry = card?.givers?.[playerKey];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (entry) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>updateGiver(card.id, entry.name, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>showToast(`Removed from ${card.name}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 7. MODALS LOGIC</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openCardModal(cardId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.openCardId = cardId;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('cardModal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Tie the offer name directly to the signed-in player name (read-only)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('offerPlayerName').value = state.myPlayerName.trim() || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('offerQty').value = 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderCardModalContent(cardId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeCardModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state.openCardId = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('cardModal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderCardModalContent(cardId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const card = state.cards.find(c =&gt; c.id === cardId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!card) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeCardModal();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const setObj = state.sets.find(s =&gt; s.id === card.setId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rStyle = RARITY_STYLES[card.rarity] || RARITY_STYLES[1];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const { giversList, totalCopies, mateCount } = getCardStats(card);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rBadge = document.getElementById('modalCardRarityBadge');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rBadge.textContent = `${rStyle.label} Rarity`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold border ${rStyle.bg} ${rStyle.text} ${rStyle.border}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modalCardSetName').textContent = setObj ? setObj.name : 'Unknown Set';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modalCardName').textContent = card.name;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const summary = document.getElementById('modalCardSummary');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (totalCopies &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.className = 'text-sm font-semibold mt-1 text-emerald-400';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.textContent = `${totalCopies} extra ${totalCopies === 1 ? 'copy' : 'copies'} available from ${mateCount} clan ${mateCount === 1 ? 'mate' : 'mates'}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.className = 'text-sm font-medium mt-1 text-slate-400';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>summary.textContent = 'Nobody has extra copies listed yet. Hold off on requesting!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('modalGiversCount').textContent = `${mateCount} ${mateCount === 1 ? 'mate' : 'mates'}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const listEl = document.getElementById('modalGiversList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (giversList.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listEl.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-center py-8 bg-slate-950/40 border border-dashed border-slate-800 rounded-2xl text-slate-500 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Be the first to offer an extra copy above!</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>giversList.sort((a, b) =&gt; (b.updatedAt || 0) - (a.updatedAt || 0));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listEl.innerHTML = giversList.map(g =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center justify-between gap-3 p-3.5 bg-slate-950/60 border border-slate-800 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="font-bold text-sm text-white truncate"&gt;${escapeHtml(g.name)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-[11px] text-slate-400"&gt;Updated ${formatRelativeTime(g.updatedAt)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center gap-1.5 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-giver-dec="${escapeHtml(g.name)}" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 text-white border border-slate-700 transition" title="Minus 1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="minus" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="w-8 text-center text-sm font-extrabold text-emerald-400"&gt;${g.qty}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-giver-inc="${escapeHtml(g.name)}" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-90 text-white border border-slate-700 transition" title="Plus 1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="plus" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" data-giver-rem="${escapeHtml(g.name)}" class="w-9 h-9 ml-1 flex items-center justify-center rounded-xl bg-rose-500/10 hover:bg-rose-500/25 active:scale-90 text-rose-400 border border-rose-500/30 transition" title="Remove / All Gone"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i data-lucide="trash-2" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>listEl.querySelectorAll('[data-giver-dec]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const g = giversList.find(x =&gt; x.name === btn.dataset.giverDec);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (g) updateGiver(cardId, g.name, g.qty - 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listEl.querySelectorAll('[data-giver-inc]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const g = giversList.find(x =&gt; x.name === btn.dataset.giverInc);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (g) updateGiver(cardId, g.name, g.qty + 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listEl.querySelectorAll('[data-giver-rem]').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>updateGiver(cardId, btn.dataset.giverRem, 0);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>showToast(`Removed ${btn.dataset.giverRem}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons({ nodes: [listEl] });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openLoginModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('loginModal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loginPlayerNameInput').value = state.myPlayerName || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const errEl = document.getElementById('loginErrorMsg');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (errEl) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errEl.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errEl.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('flex');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; document.getElementById('loginPlayerNameInput').focus(), 50);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeLoginModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const modal = document.getElementById('loginModal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>modal.classList.remove('flex');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 8. EVENT LISTENERS</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ============================================================</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setupEventListeners() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Login Modal Controls</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btnOpenLogin').addEventListener('click', openLoginModal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btnCloseLoginModal').addEventListener('click', closeLoginModal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loginModal').addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (e.target.id === 'loginModal') closeLoginModal();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('loginForm').addEventListener('submit', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rawName = document.getElementById('loginPlayerNameInput').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const errEl = document.getElementById('loginErrorMsg');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!rawName) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Case-insensitive match against the approved clan roster</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const matchedMember = ALLOWED_CLAN_MEMBERS.find(</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>m =&gt; m.toLowerCase() === rawName.toLowerCase()</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!matchedMember) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (errEl) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>errEl.textContent = `"${rawName}" is not on the clan roster. Please check the spelling.`;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>errEl.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (errEl) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>errEl.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>errEl.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.myPlayerName = matchedMember;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('myPlayerNameInput').value = matchedMember;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateHeaderPlayer();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderKnownPlayers();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderMyExtras();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeLoginModal();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast(`Signed in as ${matchedMember}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Main Tab Switching</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tab-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.activeTab = btn.dataset.tab;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.tab-btn').forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>b.className = 'tab-btn flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = 'tab-btn active flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 border-indigo-500 text-indigo-400 whitespace-nowrap transition';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('viewBoard').classList.toggle('hidden', state.activeTab !== 'board');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('viewMyExtras').classList.toggle('hidden', state.activeTab !== 'my-extras');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Search &amp; Filters</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('searchInput').addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.searchQuery = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('setFilterSelect').addEventListener('change', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.selectedSetId = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btnToggleAvailOnly').addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.availableOnly = !state.availableOnly;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const btn = e.currentTarget;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const icon = btn.querySelector('svg, i');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (state.availableOnly) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-sm font-semibold transition shrink-0';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (icon) icon.setAttribute('class', 'w-4 h-4 text-emerald-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-slate-300 text-sm font-medium hover:bg-slate-800 transition shrink-0';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (icon) icon.setAttribute('class', 'w-4 h-4 text-slate-500');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Rarity Filter Chips</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.rarity-chip').forEach(chip =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>chip.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>state.selectedRarity = chip.dataset.rarity;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.rarity-chip').forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>c.classList.remove('bg-indigo-600', 'text-white', 'ring-2', 'ring-indigo-400');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>chip.classList.add('ring-2', 'ring-indigo-400');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>renderBoard();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// My Extras Name Input</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('myPlayerNameInput').addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>state.myPlayerName = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateHeaderPlayer();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderKnownPlayers();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderMyExtras();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Card Modal Controls</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('btnCloseCardModal').addEventListener('click', closeCardModal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('cardModal').addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (e.target.id === 'cardModal') closeCardModal();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('offerQtyMinus').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.getElementById('offerQty');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.value = Math.max(1, (parseInt(input.value, 10) || 1) - 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('offerQtyPlus').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const input = document.getElementById('offerQty');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>input.value = Math.min(99, (parseInt(input.value, 10) || 1) + 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('offerForm').addEventListener('submit', async (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!state.openCardId) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const name = state.myPlayerName.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showToast('Please sign in with your clan name first', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>openLoginModal();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const qty = parseInt(document.getElementById('offerQty').value, 10) || 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>await updateGiver(state.openCardId, name, qty);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showToast(`Updated ${name}'s offer (${qty})`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Start App</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('DOMContentLoaded', initApp);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
