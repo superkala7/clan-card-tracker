@@ -394,7 +394,7 @@
             availableOnly: false,
             collapsedSets: new Set(),
             openCardId: null,
-            myPlayerName: ''
+            myPlayerName: localStorage.getItem('clan_tracker_player_name') || ''
         };
 
         const RARITY_STYLES = {
@@ -566,12 +566,18 @@
             setupEventListeners();
             lucide.createIcons();
 
+            if (state.myPlayerName) {
+                const myInput = document.getElementById('myPlayerNameInput');
+                if (myInput) myInput.value = state.myPlayerName;
+                updateHeaderPlayer();
+            }
+
             const syncDot = document.getElementById('syncDot');
             const syncStatus = document.getElementById('syncStatus');
 
             try {
                 const firebaseConfig = {
-  		apiKey: "AIzaSyCsxvuOvX4m7v0ohOgrOc_BL7qpk0-gFAw",
+ 	 	apiKey: "AIzaSyCsxvuOvX4m7v0ohOgrOc_BL7qpk0-gFAw",
   		authDomain: "raid-rush-card-tracker.firebaseapp.com",
   		projectId: "raid-rush-card-tracker",
   		storageBucket: "raid-rush-card-tracker.firebasestorage.app",
@@ -1444,6 +1450,7 @@
                 }
 
                 state.myPlayerName = matchedMember;
+                localStorage.setItem('clan_tracker_player_name', matchedMember);
                 document.getElementById('myPlayerNameInput').value = matchedMember;
                 updateHeaderPlayer();
                 renderKnownPlayers();
@@ -1510,6 +1517,7 @@
             // My Extras Name Input
             document.getElementById('myPlayerNameInput').addEventListener('input', (e) => {
                 state.myPlayerName = e.target.value;
+                localStorage.setItem('clan_tracker_player_name', state.myPlayerName.trim());
                 updateHeaderPlayer();
                 renderKnownPlayers();
                 renderMyExtras();
