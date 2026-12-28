@@ -308,10 +308,6 @@
                     <input id="loginPlayerNameInput" type="text" list="knownPlayersList" required placeholder="e.g. Alex" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                     <p class="text-[11px] text-slate-400 mt-1.5">Case-insensitive. Must match a player on the clan roster.</p>
                 </div>
-                <div>
-                    <label for="loginClanPinInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Clan PIN</label>
-                    <input id="loginClanPinInput" type="password" inputmode="numeric" required placeholder="Enter clan PIN" class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                </div>
                 <p id="loginErrorMsg" class="hidden text-[11px] text-rose-400 font-medium"></p>
                 <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-sm font-bold rounded-xl transition shadow-lg shadow-indigo-600/20">
                     Continue to Board
@@ -409,7 +405,6 @@
         };
 
         // Approved clan roster (Team Singapore - 40 members)
-        const CLAN_PIN = '123456'; // Change this to your Team Singapore PIN
         const ALLOWED_CLAN_MEMBERS = [
             'JACKIEFORFUN',
             'Norm',
@@ -1223,7 +1218,6 @@
         function openLoginModal() {
             const modal = document.getElementById('loginModal');
             document.getElementById('loginPlayerNameInput').value = state.myPlayerName || '';
-            document.getElementById('loginClanPinInput').value = '';
             const errEl = document.getElementById('loginErrorMsg');
             if (errEl) {
                 errEl.classList.add('hidden');
@@ -1424,7 +1418,6 @@
             document.getElementById('loginForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const rawName = document.getElementById('loginPlayerNameInput').value.trim();
-                const enteredPin = document.getElementById('loginClanPinInput').value.trim();
                 const errEl = document.getElementById('loginErrorMsg');
                 if (!rawName) return;
 
@@ -1436,14 +1429,6 @@
                 if (!matchedMember) {
                     if (errEl) {
                         errEl.textContent = `"${rawName}" is not on the clan roster. Please check the spelling.`;
-                        errEl.classList.remove('hidden');
-                    }
-                    return;
-                }
-
-                if (enteredPin !== CLAN_PIN) {
-                    if (errEl) {
-                        errEl.textContent = 'Incorrect clan PIN. Please try again.';
                         errEl.classList.remove('hidden');
                     }
                     return;
